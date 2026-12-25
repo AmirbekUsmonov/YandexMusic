@@ -1,16 +1,23 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Музыка+ (Yandex Music UI на React + Vite)
 
-Currently, two official plugins are available:
+Веб-интерфейс музыкального сервиса в стиле **Яндекс Музыки**, построенный на **React** и **Vite** (JSX). Поддерживает реальное воспроизведение MP3 через HTML5 `<audio>`, загрузку локальных MP3-файлов прямо в браузере, поиск, фильтрацию по настроению, плейлисты, лайки и режим «Моя волна».
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- **Воспроизведение MP3**: управление через `<audio>` (`play`/`pause`, перемотка по прогресс-бару, регулировка громкости, перемешивание треков, переход к следующему/предыдущему треку и автопереключение по окончании).
+- **Загрузка локальных MP3**: кнопка **«+ Загрузить MP3»** в шапке позволяет выбрать один или несколько `.mp3`-файлов с устройства и сразу добавить их в библиотеку.
+- **Навигация и подборки**: разделы *Главная*, *Чарт*, *Мне нравится* (счётчик лайков) и тематические подборки (*Плейлист дня*, *Громкий хип-хоп*, *Глубокий фокус*, *Неоновый город*, *Утренний кофе*).
+- **Фильтры и поиск**: мгновенный поиск по названию трека, исполнителю или альбому, а также фильтры по настроению (*Все*, *Бодрое*, *Спокойное*, *Для фокуса*, *Вечеринка*, *Ночной драйв*).
+- **Моя волна**: запуск потока треков под выбранное настроение в один клик.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Структура проекта
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+├── public/
+│   └── music/            # Поместите сюда MP3-файлы (track1.mp3, track2.mp3 и т.д.)
+├── src/
+│   ├── App.jsx           # Основная логика плеера, списков, поиска и загрузки файлов
+│   ├── index.css         # Тёмная тема, сетка интерфейса, стили плеера и адаптивность
+│   └── main.jsx          # Точка входа React и подключение стилей
+└── package.json
